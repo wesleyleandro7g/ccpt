@@ -25,6 +25,24 @@
         .hero-glow {
             animation: heroGlow 14s ease-in-out infinite;
         }
+
+        /* Carrossel hero – 100% da altura */
+        #heroCarousel {
+            min-height: 100%;
+            height: 100%;
+        }
+        .hero-carousel-slide {
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            min-height: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-carousel-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
     </style>
 </head>
 <body class="bg-gray-50 text-gray-800 antialiased">
@@ -47,9 +65,20 @@
     </header> -->
 
     <section id="inicio" class="relative pt-12 pb-20 md:pt-44 md:pb-32 flex items-center justify-center min-h-screen overflow-hidden">
-        <!-- Fundo com imagem e camada de cor -->
-        <div class="absolute inset-0 bg-[#001a33] z-0"></div>
-        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1438032005730-c779502df39b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center mix-blend-overlay opacity-70 hero-glow z-0"></div>
+        <!-- Fundo: carrossel de imagens visível + overlay leve para legibilidade -->
+        <div class="absolute inset-0 z-0 overflow-hidden min-h-full" id="heroCarousel" aria-hidden="true">
+            <div class="hero-carousel-slide active absolute inset-0 hero-glow" style="background-image: url('assets/img1.jpg');" data-index="0"></div>
+            <div class="hero-carousel-slide absolute inset-0 hero-glow" style="background-image: url('assets/img2.jpg');" data-index="1"></div>
+            <div class="hero-carousel-slide absolute inset-0 hero-glow" style="background-image: url('assets/img3.jpg');" data-index="2"></div>
+            <div class="hero-carousel-slide absolute inset-0 hero-glow" style="background-image: url('assets/img4.jpg');" data-index="3"></div>
+            <div class="hero-carousel-slide absolute inset-0 hero-glow" style="background-image: url('assets/img5.jpg');" data-index="4"></div>
+            <div class="hero-carousel-slide absolute inset-0 hero-glow" style="background-image: url('assets/img6.jpg');" data-index="5"></div>
+            <div class="hero-carousel-slide absolute inset-0 hero-glow" style="background-image: url('assets/img7.jpg');" data-index="6"></div>
+            <div class="hero-carousel-slide absolute inset-0 hero-glow" style="background-image: url('assets/img8.jpg');" data-index="7"></div>
+            <div class="hero-carousel-slide absolute inset-0 hero-glow" style="background-image: url('assets/img9.jpg');" data-index="8"></div>
+            <div class="hero-carousel-slide absolute inset-0 hero-glow" style="background-image: url('assets/img10.jpg');" data-index="9"></div>
+        </div>
+        <div class="absolute inset-0 bg-[#000000]/70 z-0" aria-hidden="true"></div>
         <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-[#FFD700]/20 rounded-full blur-3xl"></div>
         <div class="absolute -top-40 -left-40 w-96 h-96 bg-sky-400/20 rounded-full blur-3xl"></div>
         
@@ -60,9 +89,9 @@
                     <div class="flex justify-center gap-3 mb-6">
                         <img src="assets/logo.png" alt="Logotipo CCTP Porteirinha" class="h-14 object-contain">
                     </div>
-                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-[10px] uppercase tracking-[0.25em] text-[#FFD700] font-montserrat mb-6 backdrop-blur">
+                    <!-- <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-[10px] uppercase tracking-[0.25em] text-[#FFD700] font-montserrat mb-6 backdrop-blur">
                         Comunidade Cristã para Todos os Povos
-                    </div>
+                    </div> -->
 
                     <p class="text-base md:text-lg text-gray-200 mb-2 font-light max-w-xl md:max-w-2xl italic">
                         “Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei. Tomai sobre vós o meu jugo, e aprendei de mim, que sou manso e humilde de coração; e encontrareis descanso para as vossas almas. Porque o meu jugo é suave e o meu fardo é leve.”
@@ -219,5 +248,27 @@
         </div>
     </footer>
 
+    <script>
+        (function () {
+            var carousel = document.getElementById('heroCarousel');
+            if (!carousel) return;
+            var slides = carousel.querySelectorAll('.hero-carousel-slide');
+            var total = slides.length;
+            var current = 0;
+            var interval = 5000;
+
+            function goTo(index) {
+                slides[current].classList.remove('active');
+                current = (index + total) % total;
+                slides[current].classList.add('active');
+            }
+
+            function next() {
+                goTo(current + 1);
+            }
+
+            setInterval(next, interval);
+        })();
+    </script>
 </body>
 </html>
