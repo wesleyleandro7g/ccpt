@@ -42,7 +42,7 @@
         }
         .hero-carousel-slide {
             opacity: 0;
-            transition: opacity 1.2s ease-in-out;
+            transition: opacity 1.4s ease-in-out;
             min-height: 100%;
             height: 100%;
             background-size: cover;
@@ -51,6 +51,41 @@
         .hero-carousel-slide.active {
             opacity: 1;
             z-index: 1;
+        }
+
+        /* Hero: overlay em gradiente para profundidade */
+        .hero-overlay {
+            background: linear-gradient(160deg, rgba(0, 51, 102, 0.75) 0%, rgba(0, 0, 0, 0.82) 50%, rgba(0, 0, 0, 0.78) 100%);
+        }
+        .hero-vignette {
+            background: radial-gradient(ellipse 80% 70% at 50% 50%, transparent 40%, rgba(0, 0, 0, 0.35) 100%);
+            pointer-events: none;
+        }
+        /* Conteúdo hero: entrada suave em sequência */
+        .hero-reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: heroReveal 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        .hero-reveal:nth-child(1) { animation-delay: 0.2s; }
+        .hero-reveal:nth-child(2) { animation-delay: 0.35s; }
+        .hero-reveal:nth-child(3) { animation-delay: 0.5s; }
+        .hero-reveal-card { animation-delay: 0.65s; }
+        @keyframes heroReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .hero-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 400;
+        }
+        .hero-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(232, 213, 163, 0.25);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.35);
         }
 
         /* Seções: revelação suave e refinamento */
@@ -104,8 +139,8 @@
         </div>
     </header> -->
 
-    <section id="inicio" class="relative pt-12 pb-20 md:pt-44 md:pb-32 flex items-center justify-center min-h-screen overflow-hidden">
-        <!-- Fundo: carrossel de imagens visível + overlay leve para legibilidade -->
+    <section id="inicio" class="relative pt-16 pb-24 md:pt-24 md:pb-32 flex items-center justify-center min-h-screen overflow-hidden">
+        <!-- Fundo: carrossel de imagens -->
         <div class="absolute inset-0 z-0 overflow-hidden min-h-full" id="heroCarousel" aria-hidden="true">
             <div class="hero-carousel-slide active absolute inset-0 hero-glow" style="background-image: url('assets/img1.jpg');" data-index="0"></div>
             <div class="hero-carousel-slide absolute inset-0 hero-glow" style="background-image: url('assets/img2.jpg');" data-index="1"></div>
@@ -118,96 +153,58 @@
             <div class="hero-carousel-slide absolute inset-0 hero-glow" style="background-image: url('assets/img9.jpg');" data-index="8"></div>
             <div class="hero-carousel-slide absolute inset-0 hero-glow" style="background-image: url('assets/img10.jpg');" data-index="9"></div>
         </div>
-        <div class="absolute inset-0 bg-[#000000]/70 z-0" aria-hidden="true"></div>
-        <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-[#FFD700]/20 rounded-full blur-3xl"></div>
-        <div class="absolute -top-40 -left-40 w-96 h-96 bg-sky-400/20 rounded-full blur-3xl"></div>
+        <div class="hero-overlay absolute inset-0 z-0" aria-hidden="true"></div>
+        <div class="hero-vignette absolute inset-0 z-0" aria-hidden="true"></div>
         
-        <div class="relative z-10 w-full px-4">
-            <div class="max-w-6xl mx-auto grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-12 items-center">
-                <!-- Coluna texto -->
-                <div class="text-center md:text-left">
-                    <div class="flex justify-center gap-3 mb-6">
-                        <img src="assets/logo.png" alt="Logotipo CCTP Porteirinha" class="h-14 object-contain">
-                    </div>
-                    <!-- <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-[10px] uppercase tracking-[0.25em] text-[#FFD700] font-montserrat mb-6 backdrop-blur">
-                        Comunidade Cristã para Todos os Povos
-                    </div> -->
-
-                    <p class="text-base md:text-lg text-gray-200 mb-2 font-light max-w-xl md:max-w-2xl italic">
-                        “Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei. Tomai sobre vós o meu jugo, e aprendei de mim, que sou manso e humilde de coração; e encontrareis descanso para as vossas almas. Porque o meu jugo é suave e o meu fardo é leve.”
-                    </p>
-                    <p class="text-base md:text-lg text-gray-200 mb-8 font-normal max-w-xl md:max-w-2xl text-right">
-                        Mateus 11:28-30
-                    </p>
-
-                    <!-- Card horários com efeito blur -->
-                    <div class="bg-white/5 border border-white/15 rounded-3xl p-5 md:p-6 max-w-md backdrop-blur-xl shadow-2xl shadow-black/40">
-                        <p class="font-montserrat text-xs uppercase tracking-[0.2em] text-[#FFD700] mb-4">
-                            Horários dos cultos
-                        </p>
-                        <div class="flex flex-col gap-3 text-sm">
-                            <div class="flex items-center justify-between py-2 border-b border-white/10">
-                                <span class="font-montserrat uppercase tracking-wider text-gray-200">Domingo</span>
-                                <span class="font-bold text-[#FFD700]">19h — Celebração</span>
-                            </div>
-                            <div class="flex items-center justify-between py-2 border-b border-white/10">
-                                <span class="font-montserrat uppercase tracking-wider text-gray-200">Quarta</span>
-                                <span class="font-bold text-[#FFD700]">19h30 — Ensino</span>
-                            </div>
-                            <div class="flex items-center justify-between py-2">
-                                <span class="font-montserrat uppercase tracking-wider text-gray-200">Sábado</span>
-                                <span class="font-bold text-[#FFD700]">20h — Jovens</span>
-                            </div>
+        <div class="relative z-10 w-full px-4 sm:px-6">
+            <div class="max-w-5xl mx-auto">
+                <!-- Layout: duas colunas em desktop (card + citação); empilhado em mobile (citação depois card) -->
+                <div class="grid lg:grid-cols-[minmax(280px,360px)_1fr] gap-12 lg:gap-16 items-center">
+                    <!-- Card horários -->
+                    <div class="hero-reveal hero-reveal-card order-2 lg:order-1 flex justify-center lg:justify-start">
+                        <div class="hero-card rounded-2xl p-6 md:p-8 w-full max-w-sm">
+                            <div class="w-10 h-0.5 bg-[var(--gold)] mb-5"></div>
+                            <p class="font-montserrat text-xs uppercase tracking-[0.25em] text-[var(--gold-soft)] mb-5 font-medium">
+                                Horários dos cultos
+                            </p>
+                            <ul class="space-y-0">
+                                <li class="flex items-center justify-between py-3 border-b border-white/10 text-sm">
+                                    <span class="font-montserrat uppercase tracking-wider text-white/80">Domingo</span>
+                                    <span class="font-serif text-[var(--gold-soft)] font-normal">19h — Celebração</span>
+                                </li>
+                                <li class="flex items-center justify-between py-3 border-b border-white/10 text-sm">
+                                    <span class="font-montserrat uppercase tracking-wider text-white/80">Quarta</span>
+                                    <span class="font-serif text-[var(--gold-soft)] font-normal">19h30 — Ensino</span>
+                                </li>
+                                <li class="flex items-center justify-between py-3 text-sm">
+                                    <span class="font-montserrat uppercase tracking-wider text-white/80">Sábado</span>
+                                    <span class="font-serif text-[var(--gold-soft)] font-normal">20h — Jovens</span>
+                                </li>
+                            </ul>
                         </div>
+                    </div>
+
+                    <!-- Bloco citação + logo -->
+                    <div class="text-center lg:text-right order-1 lg:order-2">
+                        <div class="hero-reveal flex justify-center lg:justify-end mb-8">
+                            <img src="assets/logo.png" alt="Logotipo CCTP Porteirinha" class="h-12 md:h-14 object-contain">
+                        </div>
+                        <p class="hero-reveal font-montserrat text-[10px] uppercase tracking-[0.35em] text-[var(--gold-soft)]/90 mb-6">
+                            Comunidade Cristã para Todos os Povos
+                        </p>
+                        <blockquote class="hero-reveal">
+                            <p class="hero-quote text-xl md:text-2xl lg:text-3xl text-white/95 leading-relaxed italic max-w-xl mx-auto lg:ml-auto lg:mr-0">
+                                “Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei. Tomai sobre vós o meu jugo, e aprendei de mim, que sou manso e humilde de coração; e encontrareis descanso para as vossas almas. Porque o meu jugo é suave e o meu fardo é leve.”
+                            </p>
+                            <footer class="mt-4 font-serif text-base md:text-lg text-[var(--gold-soft)] text-right max-w-xl mx-auto lg:mr-0">
+                                — Mateus 11:28-30
+                            </footer>
+                        </blockquote>
                     </div>
                 </div>
-
-                <!-- Coluna logo / cartão -->
-                <!-- <div class="flex justify-center md:justify-end">
-                    <div class="bg-white/5 border border-white/15 rounded-3xl p-6 md:p-7 max-w-sm w-full backdrop-blur-xl shadow-2xl shadow-black/40">
-                        <div class="flex flex-col items-center text-center gap-6">
-                            <div class="relative">
-                                <div class="absolute inset-0 rounded-3xl bg-[#FFD700]/40 blur-2xl opacity-70"></div>
-                                <div class="relative w-32 h-32 md:w-40 md:h-40 rounded-3xl bg-white/90 border border-[#FFD700]/60 flex items-center justify-center overflow-hidden shadow-xl">
-                                    <img src="assets/logo.png" alt="Logotipo CCTP Porteirinha" class="w-full h-full object-contain p-4">
-                                </div>
-                            </div>
-
-                            <div>
-                                <p class="font-montserrat text-xs uppercase tracking-[0.2em] text-[#FFD700] mb-1">
-                                    CCTP Porteirinha
-                                </p>
-                                <h2 class="text-lg md:text-xl font-bold text-white mb-2">
-                                    Uma casa de fé e família
-                                </h2>
-                                <p class="text-sm text-gray-200">
-                                    Encontros semanais com palavra, comunhão e adoração. Há um lugar preparado para você.
-                                </p>
-                            </div>
-
-                            <div class="w-full border-t border-white/10 pt-4 flex flex-col gap-2 text-xs text-gray-200">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-montserrat uppercase tracking-[0.18em] text-[0.65rem] text-gray-300">
-                                        Domingo
-                                    </span>
-                                    <span class="font-semibold text-[#FFD700]">
-                                        19h — Celebração
-                                    </span>
-                                </div>
-                                <div class="flex items-center justify-between">
-                                    <span class="font-montserrat uppercase tracking-[0.18em] text-[0.65rem] text-gray-300">
-                                        Quarta
-                                    </span>
-                                    <span class="font-semibold text-[#FFD700]">
-                                        19h30 — Ensino
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div> -->
             </div>
         </div>
+
     </section>
 
     <section id="sobre" class="py-24 md:py-32 bg-cream-texture overflow-hidden">
