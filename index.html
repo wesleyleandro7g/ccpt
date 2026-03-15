@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCTP Porteirinha | Comunidade Cristã para Todos os Povos</title>
+
+    <!-- Favicon e ícones -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="alternate icon" type="image/png" href="assets/logo.png">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        h1, h2, h3, h4, .font-montserrat { font-family: 'Montserrat', sans-serif; }
+
+        /* Sutil animação de brilho no fundo da hero */
+        @keyframes heroGlow {
+            0%, 100% { opacity: 0.7; transform: translate3d(0, 0, 0) scale(1); }
+            50% { opacity: 1; transform: translate3d(0, -6px, 0) scale(1.02); }
+        }
+
+        .hero-glow {
+            animation: heroGlow 14s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased">
+
+    <!-- <header class="bg-[#003366] text-white fixed w-full z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <img src="assets/logo.png" alt="Logotipo CCTP Porteirinha" class="h-10 object-contain">
+            </div>
+            <nav class="hidden md:flex space-x-8 font-montserrat font-semibold text-sm">
+                <a href="#inicio" class="hover:text-[#FFD700] transition">Início</a>
+                <a href="#sobre" class="hover:text-[#FFD700] transition">Quem Somos</a>
+                <a href="#cultos" class="hover:text-[#FFD700] transition">Cultos</a>
+                <a href="#contato" class="hover:text-[#FFD700] transition">Contato</a>
+            </nav>
+            <a href="#cultos" class="hidden md:inline-block bg-[#FFD700] text-[#003366] font-bold px-6 py-2 rounded-full hover:bg-yellow-400 transition">
+                Visite-nos
+            </a>
+        </div>
+    </header> -->
+
+    <section id="inicio" class="relative pt-12 pb-20 md:pt-44 md:pb-32 flex items-center justify-center min-h-screen overflow-hidden">
+        <!-- Fundo com imagem e camada de cor -->
+        <div class="absolute inset-0 bg-[#001a33] z-0"></div>
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1438032005730-c779502df39b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80')] bg-cover bg-center mix-blend-overlay opacity-70 hero-glow z-0"></div>
+        <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-[#FFD700]/20 rounded-full blur-3xl"></div>
+        <div class="absolute -top-40 -left-40 w-96 h-96 bg-sky-400/20 rounded-full blur-3xl"></div>
+        
+        <div class="relative z-10 w-full px-4">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-12 items-center">
+                <!-- Coluna texto -->
+                <div class="text-center md:text-left">
+                    <div class="flex justify-center gap-3 mb-6">
+                        <img src="assets/logo.png" alt="Logotipo CCTP Porteirinha" class="h-14 object-contain">
+                    </div>
+                    <div class="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-[10px] uppercase tracking-[0.25em] text-[#FFD700] font-montserrat mb-6 backdrop-blur">
+                        Comunidade Cristã para Todos os Povos
+                    </div>
+
+                    <p class="text-base md:text-lg text-gray-200 mb-2 font-light max-w-xl md:max-w-2xl italic">
+                        “Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei. Tomai sobre vós o meu jugo, e aprendei de mim, que sou manso e humilde de coração; e encontrareis descanso para as vossas almas. Porque o meu jugo é suave e o meu fardo é leve.”
+                    </p>
+                    <p class="text-base md:text-lg text-gray-200 mb-8 font-normal max-w-xl md:max-w-2xl text-right">
+                        Mateus 11:28-30
+                    </p>
+
+                    <!-- Card horários com efeito blur -->
+                    <div class="bg-white/5 border border-white/15 rounded-3xl p-5 md:p-6 max-w-md backdrop-blur-xl shadow-2xl shadow-black/40">
+                        <p class="font-montserrat text-xs uppercase tracking-[0.2em] text-[#FFD700] mb-4">
+                            Horários dos cultos
+                        </p>
+                        <div class="flex flex-col gap-3 text-sm">
+                            <div class="flex items-center justify-between py-2 border-b border-white/10">
+                                <span class="font-montserrat uppercase tracking-wider text-gray-200">Domingo</span>
+                                <span class="font-bold text-[#FFD700]">19h — Celebração</span>
+                            </div>
+                            <div class="flex items-center justify-between py-2 border-b border-white/10">
+                                <span class="font-montserrat uppercase tracking-wider text-gray-200">Quarta</span>
+                                <span class="font-bold text-[#FFD700]">19h30 — Ensino</span>
+                            </div>
+                            <div class="flex items-center justify-between py-2">
+                                <span class="font-montserrat uppercase tracking-wider text-gray-200">Sábado</span>
+                                <span class="font-bold text-[#FFD700]">20h — Jovens</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coluna logo / cartão -->
+                <!-- <div class="flex justify-center md:justify-end">
+                    <div class="bg-white/5 border border-white/15 rounded-3xl p-6 md:p-7 max-w-sm w-full backdrop-blur-xl shadow-2xl shadow-black/40">
+                        <div class="flex flex-col items-center text-center gap-6">
+                            <div class="relative">
+                                <div class="absolute inset-0 rounded-3xl bg-[#FFD700]/40 blur-2xl opacity-70"></div>
+                                <div class="relative w-32 h-32 md:w-40 md:h-40 rounded-3xl bg-white/90 border border-[#FFD700]/60 flex items-center justify-center overflow-hidden shadow-xl">
+                                    <img src="assets/logo.png" alt="Logotipo CCTP Porteirinha" class="w-full h-full object-contain p-4">
+                                </div>
+                            </div>
+
+                            <div>
+                                <p class="font-montserrat text-xs uppercase tracking-[0.2em] text-[#FFD700] mb-1">
+                                    CCTP Porteirinha
+                                </p>
+                                <h2 class="text-lg md:text-xl font-bold text-white mb-2">
+                                    Uma casa de fé e família
+                                </h2>
+                                <p class="text-sm text-gray-200">
+                                    Encontros semanais com palavra, comunhão e adoração. Há um lugar preparado para você.
+                                </p>
+                            </div>
+
+                            <div class="w-full border-t border-white/10 pt-4 flex flex-col gap-2 text-xs text-gray-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-montserrat uppercase tracking-[0.18em] text-[0.65rem] text-gray-300">
+                                        Domingo
+                                    </span>
+                                    <span class="font-semibold text-[#FFD700]">
+                                        19h — Celebração
+                                    </span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="font-montserrat uppercase tracking-[0.18em] text-[0.65rem] text-gray-300">
+                                        Quarta
+                                    </span>
+                                    <span class="font-semibold text-[#FFD700]">
+                                        19h30 — Ensino
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black text-[#003366] uppercase mb-4">Nossa Missão</h2>
+                <div class="w-24 h-1 bg-[#FFD700] mx-auto"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 font-montserrat">Bem-vindo à sua nova casa</h3>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        A Comunidade Cristã para Todos os Povos (CCTP) é um lugar onde a fé se encontra com a ação. Nosso objetivo é levar a mensagem de esperança e transformação a cada pessoa, valorizando o ensino bíblico profundo e a adoração genuína.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed">
+                        Seja você um morador de longa data ou alguém que acabou de chegar, há um lugar especial para você e sua família em nossa comunidade.
+                    </p>
+                </div>
+                <div class="bg-gray-200 rounded-2xl h-80 flex items-center justify-center shadow-inner overflow-hidden">
+                     <img src="https://images.unsplash.com/photo-1510590337019-5ef8d3d32116?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Comunidade CCTP" class="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 transition duration-500">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cultos" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-black text-[#003366] uppercase mb-4">Nossa Programação</h2>
+                <div class="w-24 h-1 bg-[#FFD700] mx-auto"></div>
+                <p class="mt-4 text-gray-600 font-montserrat">Junte-se a nós presencialmente durante a semana.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-8 border-t-4 border-[#003366] hover:-translate-y-2 transition duration-300">
+                    <h3 class="text-xl font-bold text-[#003366] font-montserrat mb-2">Culto de Celebração</h3>
+                    <p class="text-[#FF8F00] font-black text-2xl mb-4">Domingos às 19h</p>
+                    <p class="text-gray-600 text-sm">Nosso encontro principal com louvor vibrante e uma palavra inspiradora para começar a semana.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-8 border-t-4 border-[#003366] hover:-translate-y-2 transition duration-300">
+                    <h3 class="text-xl font-bold text-[#003366] font-montserrat mb-2">Culto de Ensino</h3>
+                    <p class="text-[#FF8F00] font-black text-2xl mb-4">Quartas às 19:30h</p>
+                    <p class="text-gray-600 text-sm">Um tempo dedicado ao estudo profundo das escrituras e crescimento espiritual.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-8 border-t-4 border-[#003366] hover:-translate-y-2 transition duration-300">
+                    <h3 class="text-xl font-bold text-[#003366] font-montserrat mb-2">Reunião de Jovens</h3>
+                    <p class="text-[#FF8F00] font-black text-2xl mb-4">Sábados às 20h</p>
+                    <p class="text-gray-600 text-sm">Conexão, louvor e debates relevantes para a juventude da nossa cidade.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato" class="bg-[#003366] text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8 mb-12">
+            <div>
+                <h4 class="text-2xl font-black text-[#FFD700] uppercase mb-4 font-montserrat">CCTP Porteirinha</h4>
+                <p class="text-gray-300 text-sm mb-4">Uma comunidade que ama a Deus e serve as pessoas com alegria.</p>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold uppercase mb-4 font-montserrat">Onde Estamos</h4>
+                <p class="text-gray-300 text-sm leading-relaxed">
+                    [Insira o endereço exato aqui]<br>
+                    Centro, Porteirinha - MG<br>
+                    CEP: 39520-000
+                </p>
+            </div>
+            <div>
+                <h4 class="text-lg font-bold uppercase mb-4 font-montserrat">Conecte-se</h4>
+                <a href="https://www.instagram.com/cctpporteirinha/" target="_blank" class="inline-flex items-center text-gray-300 hover:text-[#FFD700] transition">
+                    <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    @cctpporteirinha
+                </a>
+            </div>
+        </div>
+        <div class="border-t border-[#004080] pt-8 text-center text-sm text-gray-400">
+            <p>&copy; 2026 Comunidade Cristã para Todos os Povos - Porteirinha. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
